@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>找出你的圣诞礼物</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(180deg, #1a2332 0%, #2d3e50 100%);
+            overflow: hidden;
+        }
+
+        /* 精美墙纸纹理 */
+        .room-wall {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 65%;
+            background: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+                linear-gradient(135deg, #8b4a4a 0%, #a65858 25%, #b86868 50%, #a65858 75%, #8b4a4a 100%);
+            box-shadow: 
+                inset 0 -50px 100px rgba(0, 0, 0, 0.3),
+                inset 0 10px 50px rgba(255, 200, 150, 0.1);
+        }
+
+        /* 墙纸花纹装饰 - 更精美 */
+        .wallpaper-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 65%;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(139, 58, 58, 0.25) 0%, transparent 2.5%),
+                radial-gradient(circle at 80% 20%, rgba(139, 58, 58, 0.25) 0%, transparent 2.5%),
+                radial-gradient(circle at 20% 50%, rgba(139, 58, 58, 0.25) 0%, transparent 2.5%),
+                radial-gradient(circle at 80% 50%, rgba(139, 58, 58, 0.25) 0%, transparent 2.5%),
+                radial-gradient(circle at 20% 80%, rgba(139, 58, 58, 0.25) 0%, transparent 2.5%),
+                radial-gradient(circle at 80% 80%, rgba(139, 58, 58, 0.25) 0%, transparent 2.5%),
+                radial-gradient(circle at 50% 35%, rgba(139, 58, 58, 0.25) 0%, transparent 2.5%),
+                radial-gradient(circle at 50% 65%, rgba(139, 58, 58, 0.25) 0%, transparent 2.5%);
+            background-size: 120px 120px;
+            background-position: 0 0, 60px 0, 0 60px, 60px 60px;
+            opacity: 0.5;
+        }
+
+        /* 添加圣诞装饰边框 */
+        .wall-garland {
+            position: absolute;
+            top: 5%;
+            left: 5%;
+            right: 5%;
+            height: 60px;
+            background: 
+                linear-gradient(90deg, 
+                    transparent 0%, 
+                    transparent 48%, 
+                    #2d5016 48%, 
+                    #2d5016 52%, 
+                    transparent 52%, 
+                    transparent 100%);
+            background-size: 80px 100%;
+        }
+
+        .wall-garland::before {
+            content: '🎄';
+            position: absolute;
+            left: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 35px;
+            animation: garlandSwing 3s ease-in-out infinite;
+        }
+
+        .wall-garland::after {
+            content: '🎄';
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 35px;
+            animation: garlandSwing 3s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes garlandSwing {
+            0%, 100% { transform: translateY(-50%) rotate(-5deg); }
+            50% { transform: translateY(-50%) rotate(5deg); }
+        }
+
+        /* 墙面装饰画 */
+        .wall-frame {
+            position: absolute;
+            top: 22%;
+            left: 3%;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1527 100%);
+            border: 6px solid #654321;
+            border-radius: 50%;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.6),
+                inset 0 0 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+        }
+
+        .wall-frame::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border: 2px solid #8b5a3c;
+            border-radius: 50%;
+        }
+
+        /* 精美木地板 */
+        .room-floor {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 35%;
+            background: 
+                linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.1) 50%, transparent 100%),
+                repeating-linear-gradient(90deg, 
+                    #8b6f47 0px, 
+                    #9d7d51 5px,
+                    #a68958 40px,
+                    #9d7d51 80px,
+                    #8b6f47 82px,
+                    #7a5f3e 84px,
+                    #8b6f47 85px
+                );
+            box-shadow: 
+                0 -20px 50px rgba(0, 0, 0, 0.5),
+                inset 0 5px 30px rgba(0, 0, 0, 0.2),
+                inset 0 -10px 20px rgba(255, 200, 150, 0.1);
+        }
+
+        /* 地板木纹细节 */
+        .floor-details {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 35%;
+            background-image: 
+                repeating-linear-gradient(90deg,
+                    transparent 0px,
+                    transparent 39px,
+                    rgba(0, 0, 0, 0.15) 39px,
+                    rgba(0, 0, 0, 0.15) 41px,
+                    transparent 41px,
+                    transparent 80px
+                );
+        }
+
+        /* 踢脚线 */
+        .baseboard {
+            position: absolute;
+            bottom: 35%;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: linear-gradient(180deg, #654321 0%, #4a2f1a 50%, #3d2515 100%);
+            box-shadow: 
+                0 2px 10px rgba(0, 0, 0, 0.5),
+                inset 0 1px 2px rgba(255, 200, 150, 0.3);
+        }
+
+        /* 壁炉 - 更精美 */
+        .fireplace {
+            position: absolute;
+            bottom: 28%;
+            right: 3%;
+            width: clamp(200px, 30vw, 300px);
+            height: clamp(150px, 22vw, 220px);
+            background: 
+                linear-gradient(180deg, #7a4a2a 0%, #654321 30%, #5d3a1a 70%, #4a2c15 100%);
+            border-radius: 25px 25px 0 0;
+            box-shadow: 
+                inset 0 0 50px rgba(0, 0, 0, 0.6),
+                inset 5px 5px 30px rgba(255, 150, 100, 0.1),
+                0 15px 40px rgba(0, 0, 0, 0.7);
+            border: 5px solid #4a2c1a;
+            border-bottom: none;
+        }
+
+        @media (max-width: 768px) {
+            .fireplace {
+                width: 180px;
+                height: 140px;
+                bottom: 30%;
+            }
+        }
+
+        /* 壁炉装饰边框 */
+        .fireplace::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -20px;
+            right: -20px;
+            height: 25px;
+            background: linear-gradient(180deg, #8b5a3c 0%, #654321 100%);
+            border-radius: 15px 15px 0 0;
+            box-shadow: 
+                0 5px 20px rgba(0, 0, 0, 0.6),
+                inset 0 2px 5px rgba(255, 200, 150, 0.3);
+        }
+
+        /* 壁炉架装饰 */
+        .mantel-decoration {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5));
+        }
+
+        .fireplace-arch {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 150px;
+            background: 
+                radial-gradient(ellipse at center top, #2a2a2a 0%, #1a1a1a 40%, #000 100%);
+            border-radius: 50% 50% 0 0;
+            box-shadow: 
+                inset 0 0 80px rgba(255, 100, 0, 0.6),
+                inset 0 -30px 50px rgba(255, 150, 0, 0.3);
+            border: 4px solid #3d2515;
+        }
+
+        /* 壁炉砖块纹理 */
+        .fireplace-bricks {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, 
+                    transparent 0px, 
+                    transparent 29px,
+                    rgba(0, 0, 0, 0.3) 29px,
+                    rgba(0, 0, 0, 0.3) 32px
+                ),
+                repeating-linear-gradient(90deg, 
+                    transparent 0px, 
+                    transparent 59px,
+                    rgba(0, 0, 0, 0.3) 59px,
+                    rgba(0, 0, 0, 0.3) 62px
+                );
+            border-radius: 25px 25px 0 0;
+        }
+
+        .fire {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 90px;
+            background: 
+                radial-gradient(ellipse at center bottom, 
+                    #fff 0%, 
+                    #fff8dc 10%,
+                    #ffd700 25%, 
+                    #ffa500 45%,
+                    #ff6b00 65%, 
+                    #ff0000 85%,
+                    #8b0000 100%);
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            animation: fireFlicker 0.8s ease-in-out infinite alternate;
+            filter: blur(1.5px);
+            box-shadow: 
+                0 0 50px #ff6b00,
+                0 0 100px #ff3300,
+                0 -20px 40px rgba(255, 200, 0, 0.5);
+        }
+
+        @keyframes fireFlicker {
+            0%, 100% { transform: translateX(-50%) scaleY(1) scaleX(1); }
+            50% { transform: translateX(-50%) scaleY(1.3) scaleX(0.9); }
+        }
+
+        /* 圣诞树 - 更精美立体 */
+        .christmas-tree {
+            position: absolute;
+            left: 3%;
+            bottom: 28%;
+            width: clamp(200px, 30vw, 320px);
+            height: clamp(250px, 40vw, 400px);
+            z-index: 2;
+            filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.6));
+        }
+
+        @media (max-width: 768px) {
+            .christmas-tree {
+                width: 200px;
+                height: 250px;
+                left: 2%;
+            }
+        }
+
+        .tree-part {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tree-top {
+            bottom: 300px;
+            width: 0;
+            height: 0;
+            border-left: 65px solid transparent;
+            border-right: 65px solid transparent;
+            border-bottom: 110px solid #2d5016;
+            filter: 
+                drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5))
+                drop-shadow(inset 0 -10px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        .tree-top::before {
+            content: '';
+            position: absolute;
+            left: -65px;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 65px solid transparent;
+            border-right: 65px solid transparent;
+            border-bottom: 110px solid #234012;
+            opacity: 0.6;
+        }
+
+        .tree-middle {
+            bottom: 180px;
+            width: 0;
+            height: 0;
+            border-left: 105px solid transparent;
+            border-right: 105px solid transparent;
+            border-bottom: 150px solid #346b1f;
+            filter: 
+                drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5))
+                drop-shadow(inset 0 -10px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        .tree-middle::before {
+            content: '';
+            position: absolute;
+            left: -105px;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 105px solid transparent;
+            border-right: 105px solid transparent;
+            border-bottom: 150px solid #2a5518;
+            opacity: 0.6;
+        }
+
+        .tree-bottom {
+            bottom: 40px;
+            width: 0;
+            height: 0;
+            border-left: 145px solid transparent;
+            border-right: 145px solid transparent;
+            border-bottom: 170px solid #3d7c2a;
+            filter: 
+                drop-shadow(0 10px 25px rgba(0, 0, 0, 0.5))
+                drop-shadow(inset 0 -10px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        .tree-bottom::before {
+            content: '';
+            position: absolute;
+            left: -145px;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 145px solid transparent;
+            border-right: 145px solid transparent;
+            border-bottom: 170px solid #2f6020;
+            opacity: 0.6;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 55px;
+            background: 
+                linear-gradient(90deg, 
+                    #4a2f1a 0%, 
+                    #654321 20%, 
+                    #7a4a2a 50%, 
+                    #654321 80%, 
+                    #4a2f1a 100%);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.6),
+                inset -3px 0 10px rgba(0, 0, 0, 0.5),
+                inset 3px 0 10px rgba(255, 200, 150, 0.1);
+        }
+
+        /* 树桩木纹 */
+        .tree-trunk::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                repeating-linear-gradient(180deg,
+                    transparent 0px,
+                    transparent 8px,
+                    rgba(0, 0, 0, 0.2) 8px,
+                    rgba(0, 0, 0, 0.2) 10px
+                );
+            border-radius: 0 0 10px 10px;
+        }
+
+        .tree-star {
+            position: absolute;
+            bottom: 395px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 55px;
+            animation: starShine 1.5s ease-in-out infinite;
+            filter: 
+                drop-shadow(0 0 20px #ffd700)
+                drop-shadow(0 0 40px #ffa500);
+        }
+
+        @keyframes starShine {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); }
+            50% { transform: translateX(-50%) scale(1.2) rotate(20deg); }
+        }
+
+        /* 树灯 */
+        .tree-lights {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+            animation: lightBlink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes lightBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* 圣诞袜 */
+        .stocking {
+            position: absolute;
+            bottom: 32%;
+            right: 15%;
+            width: 60px;
+            height: 90px;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1527 100%);
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            border: 3px solid #fff;
+        }
+
+        .stocking::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -35px;
+            width: 40px;
+            height: 35px;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1527 100%);
+            border-radius: 20px 0 0 20px;
+            border: 3px solid #fff;
+            border-right: none;
+        }
+
+        .stocking::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: #fff;
+        }
+
+        /* 地毯 */
+        .carpet {
+            position: absolute;
+            bottom: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(400px, 85vw, 700px);
+            height: clamp(120px, 18vw, 180px);
+            background: 
+                repeating-linear-gradient(90deg,
+                    #8b2e2e 0px,
+                    #8b2e2e 15px,
+                    #a64040 15px,
+                    #a64040 30px,
+                    #c45050 30px,
+                    #c45050 45px,
+                    #a64040 45px,
+                    #a64040 60px
+                );
+            border-radius: 15px;
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.7),
+                inset 0 0 30px rgba(0, 0, 0, 0.3);
+            border: clamp(4px, 1vw, 8px) solid #654321;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .carpet {
+                width: 90vw;
+                height: 140px;
+                bottom: 10%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carpet {
+                height: 110px;
+                bottom: 8%;
+            }
+        }
+
+        .carpet::before {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            border: 3px solid rgba(255, 200, 100, 0.3);
+            border-radius: 8px;
+        }
+
+        /* 流苏装饰 */
+        .carpet-fringe {
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: 
+                repeating-linear-gradient(90deg,
+                    #654321 0px,
+                    #654321 8px,
+                    transparent 8px,
+                    transparent 10px
+                );
+        }
+
+        /* 窗户 - 更精美 */
+        .window {
+            position: absolute;
+            top: 12%;
+            right: 3%;
+            width: clamp(180px, 25vw, 260px);
+            height: clamp(140px, 20vw, 200px);
+            background: linear-gradient(180deg, #0d2847 0%, #1a3a5c 30%, #2d4f7a 60%, #1a3a5c 100%);
+            border: clamp(8px, 1.5vw, 14px) solid #654321;
+            border-radius: 15px;
+            box-shadow: 
+                inset 0 0 60px rgba(135, 206, 235, 0.15),
+                0 15px 40px rgba(0, 0, 0, 0.7),
+                inset 0 2px 10px rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .window {
+                width: 160px;
+                height: 120px;
+                top: 10%;
+            }
+        }
+
+        /* 窗框装饰 */
+        .window::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border: 3px solid #8b5a3c;
+            border-radius: 12px;
+            box-shadow: inset 0 2px 5px rgba(255, 200, 150, 0.2);
+        }
+
+        .window-pane {
+            position: absolute;
+            inset: 8px;
+            background: 
+                radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 40%);
+        }
+
+        .window-pane::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(180deg, #4a2f1a 0%, #654321 50%, #4a2f1a 100%);
+            transform: translateY(-50%);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .window-pane::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(90deg, #4a2f1a 0%, #654321 50%, #4a2f1a 100%);
+            transform: translateX(-50%);
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 窗外星星 */
+        .window-stars {
+            position: absolute;
+            inset: 8px;
+        }
+
+        .window-star {
+            position: absolute;
+            color: #ffd700;
+            font-size: 12px;
+            animation: starTwinkle 2s ease-in-out infinite;
+            text-shadow: 0 0 5px #ffd700;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .moon {
+            position: absolute;
+            top: 20%;
+            right: 20%;
+            width: 60px;
+            height: 60px;
+            background: 
+                radial-gradient(circle at 35% 35%, #fff 0%, #fffacd 40%, #f0e68c 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 40px rgba(255, 255, 200, 0.9),
+                0 0 80px rgba(255, 255, 150, 0.5),
+                inset -5px -5px 15px rgba(200, 200, 150, 0.3);
+        }
+
+        /* 月亮环形山 */
+        .moon::before,
+        .moon::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(200, 200, 150, 0.3);
+        }
+
+        .moon::before {
+            width: 12px;
+            height: 12px;
+            top: 30%;
+            left: 25%;
+        }
+
+        .moon::after {
+            width: 8px;
+            height: 8px;
+            bottom: 30%;
+            right: 25%;
+        }
+
+        /* 标题 */
+        .title {
+            position: absolute;
+            top: 4%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(20px, 5vw, 46px);
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 
+                5px 5px 0 #c41e3a,
+                -2px -2px 0 #2d5a2d,
+                0 0 30px rgba(255, 215, 0, 0.9);
+            animation: titleGlow 2s ease-in-out infinite;
+            z-index: 100;
+            padding: 0 10px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 24px;
+                top: 3%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 18px;
+                white-space: normal;
+                line-height: 1.2;
+            }
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 5px 5px 0 #c41e3a, -2px -2px 0 #2d5a2d, 0 0 30px rgba(255, 215, 0, 0.9); }
+            50% { text-shadow: 5px 5px 0 #c41e3a, -2px -2px 0 #2d5a2d, 0 0 50px rgba(255, 215, 0, 1); }
+        }
+
+        /* 礼物 */
+        .gifts-container {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: clamp(12px, 2.5vw, 22px);
+            z-index: 5;
+            max-width: 95vw;
+        }
+
+        @media (max-width: 768px) {
+            .gifts-container {
+                gap: 15px;
+                bottom: 8%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gifts-container {
+                gap: 10px;
+                bottom: 6%;
+            }
+        }
+
+        .gift {
+            width: clamp(70px, 15vw, 95px);
+            height: clamp(70px, 15vw, 95px);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6));
+        }
+
+        @media (max-width: 768px) {
+            .gift {
+                width: 75px;
+                height: 75px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gift {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        .gift:hover {
+            transform: translateY(-15px) scale(1.08) rotate(5deg);
+        }
+
+        @media (hover: none) {
+            .gift:active {
+                transform: scale(0.95);
+            }
+        }
+
+        .gift-box {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 
+                inset -8px -8px 20px rgba(0, 0, 0, 0.4),
+                inset 5px 5px 15px rgba(255, 255, 255, 0.3);
+            border: 4px solid rgba(0, 0, 0, 0.3);
+        }
+
+        .gift-ribbon-v, .gift-ribbon-h {
+            position: absolute;
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .gift-ribbon-v {
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: calc(100% + 16px);
+        }
+
+        .gift-ribbon-h {
+            top: 50%;
+            left: -8px;
+            transform: translateY(-50%);
+            width: calc(100% + 16px);
+            height: 28px;
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        .bow-center {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .bow-left, .bow-right {
+            position: absolute;
+            top: 50%;
+            width: 35px;
+            height: 35px;
+            border-radius: 50% 50% 50% 0;
+            border: 3px solid rgba(0, 0, 0, 0.3);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .bow-left {
+            right: 8px;
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+        .bow-right {
+            left: 8px;
+            transform: translateY(-50%) rotate(135deg);
+        }
+
+        .bow-ribbon-left, .bow-ribbon-right {
+            position: absolute;
+            top: 23px;
+            width: 12px;
+            height: 28px;
+            border: 3px solid rgba(0, 0, 0, 0.3);
+            border-radius: 0 0 50% 50%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .bow-ribbon-left {
+            left: -8px;
+            transform: rotate(-18deg);
+        }
+
+        .bow-ribbon-right {
+            right: -8px;
+            transform: rotate(18deg);
+        }
+
+        /* 打开动画 */
+        .gift.opened .gift-box {
+            animation: boxOpen 0.6s ease-out forwards;
+        }
+
+        @keyframes boxOpen {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15) rotateX(15deg); }
+            100% { transform: scale(0.2) rotateX(95deg); opacity: 0; }
+        }
+
+        .gift.opened .gift-bow {
+            animation: bowFly 0.7s ease-out forwards;
+        }
+
+        @keyframes bowFly {
+            0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            100% { transform: translateX(-50%) translateY(-120px) rotate(720deg); opacity: 0; }
+        }
+
+        .gift-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 60px;
+            opacity: 0;
+        }
+
+        .gift.opened .gift-content {
+            animation: contentPop 0.7s 0.4s forwards;
+        }
+
+        @keyframes contentPop {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            60% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* 弹窗 */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 50%, #c41e3a 100%);
+            padding: 60px 70px;
+            border-radius: 35px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            border: 6px solid #fff;
+            animation: modalBounce 0.6s;
+            position: relative;
+        }
+
+        @keyframes modalBounce {
+            0% { transform: scale(0) rotate(-15deg); }
+            60% { transform: scale(1.15) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .modal-content h2 {
+            font-size: 48px;
+            color: #fff;
+            margin-bottom: 25px;
+            text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content .chocolate {
+            font-size: 140px;
+            margin: 25px 0;
+            animation: chocolateBounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes chocolateBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .modal-content p {
+            font-size: 36px;
+            color: #fff;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .modal-content .from {
+            font-size: 28px;
+            color: #ffe5e5;
+            margin-top: 20px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: #fff;
+            border: 3px solid #c41e3a;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            color: #c41e3a;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.15) rotate(90deg);
+        }
+
+        /* 飘雪 */
+        .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 28px;
+            opacity: 0.9;
+            animation: snowFall linear infinite;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes snowFall {
+            0% { transform: translateY(-30px) translateX(0) rotate(0deg); }
+            100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="room-wall"></div>
+        <div class="wallpaper-pattern"></div>
+        <div class="wall-garland"></div>
+        <div class="wall-frame">🎀</div>
+        <div class="room-floor"></div>
+        <div class="floor-details"></div>
+        <div class="baseboard"></div>
+
+        <div class="carpet">
+            <div class="carpet-fringe"></div>
+        </div>
+
+        <div class="title">哪个是晓天的圣诞节礼物？🎁❄️</div>
+
+        <div class="window">
+            <div class="window-pane"></div>
+            <div class="window-stars" id="windowStars"></div>
+            <div class="moon"></div>
+        </div>
+
+        <div class="fireplace">
+            <div class="fireplace-bricks"></div>
+            <div class="mantel-decoration">🎄🕯️🎄</div>
+            <div class="fireplace-arch"></div>
+            <div class="fire"></div>
+        </div>
+
+        <div class="stocking"></div>
+
+        <div class="christmas-tree">
+            <div class="tree-star">⭐</div>
+            <div class="tree-part tree-top"></div>
+            <div class="tree-part tree-middle"></div>
+            <div class="tree-part tree-bottom"></div>
+            <div class="tree-trunk"></div>
+        </div>
+
+        <div class="gifts-container" id="giftsContainer"></div>
+
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <button class="close-btn" onclick="closeModal()">×</button>
+                <h2>🎉 恭喜你！🎉</h2>
+                <div class="chocolate">🍫</div>
+                <p>你找到了彦城送给你的礼物</p>
+                <p class="from">❤️ 雪吻巧克力 ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const gifts = [
+            { box: '#e74c3c', ribbon: '#ffd700', bow: '#f39c12', content: '🎅', special: false },
+            { box: '#3498db', ribbon: '#fff', bow: '#e91e63', content: '⛄', special: false },
+            { box: '#2ecc71', ribbon: '#ff6b6b', bow: '#9b59b6', content: '🎄', special: false },
+            { box: '#f39c12', ribbon: '#1abc9c', bow: '#e74c3c', content: '🔔', special: false },
+            { box: '#9b59b6', ribbon: '#ffeb3b', bow: '#2ecc71', content: '🕯️', special: false },
+            { box: '#c41e3a', ribbon: '#ffd700', bow: '#fff', content: '🍫', special: true },
+            { box: '#e91e63', ribbon: '#4caf50', bow: '#3498db', content: '🎁', special: false },
+            { box: '#d35400', ribbon: '#f1c40f', bow: '#27ae60', content: '⭐', special: false },
+            { box: '#16a085', ribbon: '#e91e63', bow: '#f39c12', content: '🦌', special: false },
+            { box: '#34495e', ribbon: '#3498db', bow: '#e74c3c', content: '❄️', special: false }
+        ];
+
+        const container = document.getElementById('giftsContainer');
+        gifts.forEach((g, i) => {
+            const el = document.createElement('div');
+            el.className = 'gift';
+            el.innerHTML = `
+                <div class="gift-box" style="background: linear-gradient(135deg, ${g.box} 0%, ${darken(g.box)} 100%);">
+                    <div class="gift-ribbon-v" style="background: ${g.ribbon};"></div>
+                    <div class="gift-ribbon-h" style="background: ${g.ribbon};"></div>
+                    <div class="gift-bow">
+                        <div class="bow-center" style="background: ${g.bow};"></div>
+                        <div class="bow-left" style="background: ${g.bow};"></div>
+                        <div class="bow-right" style="background: ${g.bow};"></div>
+                        <div class="bow-ribbon-left" style="background: ${g.bow};"></div>
+                        <div class="bow-ribbon-right" style="background: ${g.bow};"></div>
+                    </div>
+                </div>
+                <div class="gift-content">${g.content}</div>
+            `;
+            el.onclick = () => openGift(el, g.special);
+            container.appendChild(el);
+        });
+
+        function darken(c) {
+            const n = parseInt(c.slice(1), 16);
+            const r = Math.max(0, (n >> 16) - 40);
+            const g = Math.max(0, ((n >> 8) & 0xFF) - 40);
+            const b = Math.max(0, (n & 0xFF) - 40);
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        function openGift(el, special) {
+            if (el.classList.contains('opened')) return;
+            el.classList.add('opened');
+            if (special) setTimeout(() => document.getElementById('modal').classList.add('show'), 800);
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        document.getElementById('modal').onclick = (e) => {
+            if (e.target.id === 'modal') closeModal();
+        };
+
+        // 树灯
+        const tree = document.querySelector('.christmas-tree');
+        const colors = ['#ff4444', '#44ff44', '#4444ff', '#ffff44', '#ff44ff'];
+        [[60, 320, 8], [100, 210, 10], [140, 100, 12]].forEach(([w, b, n]) => {
+            for (let i = 0; i < n; i++) {
+                const l = document.createElement('div');
+                l.className = 'tree-lights';
+                l.style.left = `calc(50% + ${(i - n/2) * (w/n)}px)`;
+                l.style.bottom = b + 'px';
+                l.style.background = colors[i % 5];
+                l.style.color = colors[i % 5];
+                l.style.animationDelay = (i * 0.1) + 's';
+                tree.appendChild(l);
+            }
+        });
+
+        // 窗外星星
+        const windowStars = document.getElementById('windowStars');
+        for (let i = 0; i < 15; i++) {
+            const star = document.createElement('div');
+            star.className = 'window-star';
+            star.innerHTML = '✨';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            star.style.fontSize = (Math.random() * 8 + 8) + 'px';
+            windowStars.appendChild(star);
+        }
+
+        // 飘雪
+        setInterval(() => {
+            const s = document.createElement('div');
+            s.className = 'snowflake';
+            s.innerHTML = ['❄', '❅', '❆'][Math.floor(Math.random() * 3)];
+            s.style.left = Math.random() * 100 + '%';
+            s.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.querySelector('.container').appendChild(s);
+            setTimeout(() => s.remove(), 7000);
+        }, 400);
+    </script>
+</body>
+</html>
